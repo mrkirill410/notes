@@ -210,81 +210,77 @@
       line-height: 1.35;
     }
 
+    /* Модальное окно выбора действия */
     .pdf-modal {
       position: fixed;
       inset: 0;
-      background: var(--bg);
+      background: rgba(0, 0, 0, 0.85);
       z-index: 100;
       display: none;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
 
     .pdf-modal.active {
       display: flex;
     }
 
-    .pdf-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
+    .pdf-dialog {
       background: var(--card);
-      border-bottom: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pdf-dialog-title {
+      font-size: 17px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .pdf-dialog-actions {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
-    .pdf-title {
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pdf-actions {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
     .btn {
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 15px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: none;
+      text-align: center;
+      display: block;
+      transition: opacity 0.15s;
     }
 
-    .btn-download {
+    .btn:active {
+      opacity: 0.7;
+    }
+
+    .btn-open {
       background: var(--accent);
       color: #000000;
     }
 
-    .btn-close {
+    .btn-download {
       background: var(--card-inner);
       color: var(--text-main);
     }
 
-    .pdf-frame {
-      flex: 1;
-      width: 100%;
-      border: none;
-      background: #1c1c1e;
-    }
-
-    .mobile-fallback {
-      padding: 10px 16px;
-      background: #1c1c1e;
-      text-align: center;
-      font-size: 12px;
+    .btn-cancel {
+      background: transparent;
       color: var(--text-sub);
-    }
-
-    .mobile-fallback a {
-      color: #ffffff;
-      text-decoration: underline;
+      padding: 10px;
     }
 
     .hidden {
@@ -313,24 +309,19 @@
   </div>
 </div>
 
+<!-- Модальное окно выбора действия с PDF -->
 <div id="pdf-modal" class="pdf-modal">
-  <div class="pdf-header">
-    <button class="btn btn-close" onclick="closePdf()">← Назад</button>
-    <div class="pdf-title" id="modal-title">Название темы</div>
-    <div class="pdf-actions">
-      <a id="modal-download" href="#" download class="btn btn-download">Скачать</a>
+  <div class="pdf-dialog">
+    <div class="pdf-dialog-title" id="modal-title">Название темы</div>
+    <div class="pdf-dialog-actions">
+      <a id="modal-open" href="#" target="_blank" rel="noopener" class="btn btn-open">📄 Открыть PDF</a>
+      <a id="modal-download" href="#" download class="btn btn-download">⬇️ Скачать</a>
+      <button class="btn btn-cancel" onclick="closePdf()">Отмена</button>
     </div>
   </div>
-  <div class="mobile-fallback">
-    Не отображается на телефоне? <a id="modal-newtab" href="#" target="_blank">Открыть файл на весь экран</a>
-  </div>
-  <iframe id="modal-frame" class="pdf-frame" src=""></iframe>
 </div>
 
 <script>
-  // ==========================================
-  // БАЗА ФАЙЛОВ
-  // ==========================================
   const DATA = [
     {
       id: "linal",
@@ -401,9 +392,6 @@
     }
   ];
 
-  // ==========================================
-  // ЛОГИКА
-  // ==========================================
   const subjectsContainer = document.getElementById("subjects-container");
   const lessonsContainer = document.getElementById("lessons-container");
   const homeView = document.getElementById("home-view");
@@ -462,25 +450,29 @@
     homeView.classList.remove("hidden");
   }
 
+  // Показывает диалог с кнопками "Открыть" и "Скачать"
   function openPdf(title, fileUrl) {
-    // Кодируем URL, чтобы корректно работали кириллические имена папок и пробелы
     const encodedUrl = encodeURI(fileUrl);
     document.getElementById("modal-title").textContent = title;
-    const frame = document.getElementById("modal-frame");
-    frame.src = encodedUrl;
+
+    const openBtn = document.getElementById("modal-open");
+    openBtn.href = encodedUrl;
 
     const dlBtn = document.getElementById("modal-download");
     dlBtn.href = encodedUrl;
     dlBtn.setAttribute("download", title + ".pdf");
 
-    document.getElementById("modal-newtab").href = encodedUrl;
     document.getElementById("pdf-modal").classList.add("active");
   }
 
   function closePdf() {
     document.getElementById("pdf-modal").classList.remove("active");
-    document.getElementById("modal-frame").src = "";
   }
+
+  // Закрытие по клику на фон
+  document.getElementById("pdf-modal").addEventListener("click", function(e) {
+    if (e.target === this) closePdf();
+  });
 
   renderSubjects();
 </script>
