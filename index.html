@@ -38,6 +38,482 @@
       padding: 24px 16px 40px;
     }
 
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+    }
+
+    .subject-card {
+      background: var(--card);
+      border-radius: 18px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+
+    .subject-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      cursor: pointer;
+    }
+
+    .subject-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .subject-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .subject-meta {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .chevron {
+      color: var(--text-sub);
+      transition: transform 0.25s ease;
+    }
+
+    .subject-card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .types-list {
+      display: none;
+      padding: 0 12px 12px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subject-card.open .types-list {
+      display: flex;
+    }
+
+    .type-item {
+      background: var(--card-inner);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .type-item:hover {
+      background: var(--card-hover);
+    }
+
+    .type-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px 8px 4px 0;
+    }
+
+    .month-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 20px 0 12px;
+    }
+
+    .lesson-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .lesson-card:hover {
+      background: var(--card-inner);
+    }
+
+    .lesson-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-right: 10px;
+    }
+
+    .day-badge {
+      width: 40px;
+      height: 40px;
+      background: var(--card-inner);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .lesson-date {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .lesson-topic {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.35;
+    }
+
+    .pdf-modal {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+    }
+
+    .pdf-modal.active {
+      display: flex;
+    }
+
+    .pdf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .pdf-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pdf-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-download {
+      background: var(--accent);
+      color: #000000;
+    }
+
+    .btn-close {
+      background: var(--card-inner);
+      color: var(--text-main);
+    }
+
+    .pdf-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #1c1c1e;
+    }
+
+    .mobile-fallback {
+      padding: 10px 16px;
+      background: #1c1c1e;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .mobile-fallback a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div id="home-view">
+    <h1>Предметы</h1>
+    <p class="subtitle">Выберите предмет и тип материала</p>
+    <div id="subjects-container"></div>
+  </div>
+
+  <div id="lessons-view" class="hidden">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goHome()">←</button>
+      <div>
+        <h1 id="view-title" style="font-size: 20px;">Линал — Лекция</h1>
+        <div id="view-count" class="subtitle" style="margin-bottom: 0;">11 занятий</div>
+      </div>
+    </div>
+    <div id="lessons-container"></div>
+  </div>
+</div>
+
+<div id="pdf-modal" class="pdf-modal">
+  <div class="pdf-header">
+    <button class="btn btn-close" onclick="closePdf()">← Назад</button>
+    <div class="pdf-title" id="modal-title">Название темы</div>
+    <div class="pdf-actions">
+      <a id="modal-download" href="#" download class="btn btn-download">Скачать</a>
+    </div>
+  </div>
+  <div class="mobile-fallback">
+    Не отображается на телефоне? <a id="modal-newtab" href="#" target="_blank">Открыть файл на весь экран</a>
+  </div>
+  <iframe id="modal-frame" class="pdf-frame" src=""></iframe>
+</div>
+
+<script>
+  const DATA = [
+    {
+      id: "linal",
+      title: "Линал",
+      icon: "⊞",
+      types: [
+        {
+          id: "linal-lec",
+          name: "Лекция",
+          icon: "📖",
+          lessons: [
+            { month: "Сентябрь", day: "Чт", date: "3 сентября", topic: "Теория матриц", file: "Линал_Лекции/0309linal_lec.pdf" },
+            { month: "Сентябрь", day: "Чт", date: "10 сентября", topic: "Определитель матрицы и его свойства", file: "Линал_Лекции/1009linal_lec.pdf" },
+            { month: "Сентябрь", day: "Чт", date: "17 сентября", topic: "Разложение определителя, обратная матрица и СЛАУ", file: "Линал_Лекции/1709linal_lec.pdf" },
+            { month: "Сентябрь", day: "Чт", date: "24 сентября", topic: "Метод Гаусса и векторные пространства", file: "Линал_Лекции/2409linal_lec.pdf" },
+            { month: "Октябрь", day: "Чт", date: "1 октября", topic: "Пространство строк, ранг матрицы и теорема Кронекера — Капелли", file: "Линал_Лекции/0110linal_lec.pdf" },
+            { month: "Октябрь", day: "Чт", date: "8 октября", topic: "Линейные операторы, ядро и образ", file: "Линал_Лекции/0810linal_lec.pdf" },
+            { month: "Октябрь", day: "Чт", date: "22 октября", topic: "Лекция от 22 октября", file: "Линал_Лекции/2210linal_lec.pdf" },
+            { month: "Октябрь", day: "Чт", date: "29 октября", topic: "Лекция от 29 октября", file: "Линал_Лекции/2910linal_lec.pdf" },
+            { month: "Ноябрь", day: "Чт", date: "5 ноября", topic: "Лекция от 5 ноября", file: "Линал_Лекции/0511linal_lec.pdf" },
+            { month: "Ноябрь", day: "Чт", date: "12 ноября", topic: "Лекция от 12 ноября", file: "Линал_Лекции/1211linal_lec.pdf" },
+            { month: "Ноябрь", day: "Чт", date: "19 ноября", topic: "Лекция от 19 ноября", file: "Линал_Лекции/1911linal_lec.pdf" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "matan",
+      title: "Матан",
+      icon: "Σ",
+      types: [
+        {
+          id: "matan-lec",
+          name: "Лекция",
+          icon: "📖",
+          lessons: [
+            { month: "Сентябрь", day: "Пн", date: "7 сентября", topic: "Лекция от 7 сентября", file: "Матан_Лекции/0709matan_lec.pdf" },
+            { month: "Сентябрь", day: "Пн", date: "14 сентября", topic: "Лекция от 14 сентября", file: "Матан_Лекции/1409matan_lec.pdf" },
+            { month: "Октябрь", day: "Пн", date: "5 октября", topic: "Лекция от 5 октября", file: "Матан_Лекции/0510matan_lec.pdf" },
+            { month: "Октябрь", day: "Пн", date: "19 октября", topic: "Лекция от 19 октября", file: "Матан_Лекции/1910matan_lec.pdf" },
+            { month: "Октябрь", day: "Пн", date: "26 октября", topic: "Лекция от 26 октября", file: "Матан_Лекции/2610matan_lec.pdf" },
+            { month: "Ноябрь", day: "Пн", date: "2 ноября", topic: "Лекция от 2 ноября", file: "Матан_Лекции/0211matan_lec.pdf" },
+            { month: "Ноябрь", day: "Пн", date: "9 ноября", topic: "Лекция от 9 ноября", file: "Матан_Лекции/0911matan_lec.pdf" },
+            { month: "Ноябрь", day: "Пн", date: "16 ноября", topic: "Лекция от 16 ноября", file: "Матан_Лекции/1611matan_lec.pdf" },
+            { month: "Ноябрь", day: "Пн", date: "23 ноября", topic: "Лекция от 23 ноября", file: "Матан_Лекции/2311matan_lec.pdf" }
+          ]
+        },
+        {
+          id: "matan-sem",
+          name: "Семинар",
+          icon: "✏️",
+          lessons: [
+            { month: "Сентябрь", day: "Пт", date: "4 сентября", topic: "Семинар от 4 сентября", file: "Матан_Семинары/0409matan_seminar.pdf" },
+            { month: "Сентябрь", day: "Пт", date: "11 сентября", topic: "Семинар от 11 сентября", file: "Матан_Семинары/1109matan_seminar.pdf" },
+            { month: "Сентябрь", day: "Пт", date: "18 сентября", topic: "Семинар от 18 сентября", file: "Матан_Семинары/1809matan_seminar.pdf" },
+            { month: "Сентябрь", day: "Пт", date: "25 сентября", topic: "Семинар от 25 сентября", file: "Матан_Семинары/2509matan_seminar.pdf" },
+            { month: "Октябрь", day: "Пт", date: "2 октября", topic: "Семинар от 2 октября", file: "Матан_Семинары/0210matan_seminar.pdf" },
+            { month: "Октябрь", day: "Пт", date: "16 октября", topic: "Семинар от 16 октября", file: "Матан_Семинары/1610matan_seminar.pdf" },
+            { month: "Октябрь", day: "Пт", date: "23 октября", topic: "Семинар от 23 октября", file: "Матан_Семинары/2310matan_seminar.pdf" },
+            { month: "Октябрь", day: "Пт", date: "30 октября", topic: "Семинар от 30 октября", file: "Матан_Семинары/3010matan_seminar.pdf" },
+            { month: "Ноябрь", day: "Пт", date: "6 ноября", topic: "Семинар от 6 ноября", file: "Матан_Семинары/0611matan_seminar.pdf" },
+            { month: "Ноябрь", day: "Пт", date: "13 ноября", topic: "Семинар от 13 ноября", file: "Матан_Семинары/1311matan_seminar.pdf" },
+            { month: "Ноябрь", day: "Пт", date: "20 ноября", topic: "Семинар от 20 ноября", file: "Матан_Семинары/2011matan_seminar.pdf" },
+            { month: "Ноябрь", day: "Пт", date: "27 ноября", topic: "Семинар от 27 ноября", file: "Матан_Семинары/2711matan_seminar.pdf" }
+          ]
+        }
+      ]
+    }
+  ];
+
+  const subjectsContainer = document.getElementById("subjects-container");
+  const lessonsContainer = document.getElementById("lessons-container");
+  const homeView = document.getElementById("home-view");
+  const lessonsView = document.getElementById("lessons-view");
+
+  function renderSubjects() {
+    subjectsContainer.innerHTML = "";
+    DATA.forEach((subj, idx) => {
+      const subTypesText = subj.types.map(t => t.name).join(" • ");
+      const card = document.createElement("div");
+      card.className = "subject-card" + (idx === 0 ? " open" : "");
+      const typesHtml = subj.types.map(type => `<div class="type-item" onclick="openType('${subj.id}', '${type.id}')"> <div class="type-left"> <span>${type.icon}</span> <span>${type.name}</span> </div> <span style="color: var(--text-sub)">›</span> </div>`).join("");
+      card.innerHTML = `<div class="subject-header" onclick="toggleCard(this)"> <div class="subject-left"> <div class="icon-box">${subj.icon}</div> <div> <div class="subject-title">${subj.title}</div> <div class="subject-meta">${subTypesText}</div> </div> </div> <span class="chevron">⌄</span> </div> <div class="types-list">${typesHtml}</div>`;
+      subjectsContainer.appendChild(card);
+    });
+  }
+
+  function toggleCard(headerEl) {
+    headerEl.parentElement.classList.toggle("open");
+  }
+
+  function getDeclension(n) {
+    const cases = [2, 0, 1, 1, 1, 2];
+    const titles = ["занятие", "занятия", "занятий"];
+    return n + " " + titles[(n % 100 > 4 && n % 100 < 20) ? 2 : cases[(n % 10 < 5) ? n % 10 : 5]];
+  }
+
+  function openType(subjId, typeId) {
+    const subj = DATA.find(s => s.id === subjId);
+    const type = subj.types.find(t => t.id === typeId);
+    document.getElementById("view-title").textContent = `${subj.title} — ${type.name}`;
+    document.getElementById("view-count").textContent = getDeclension(type.lessons.length);
+    lessonsContainer.innerHTML = "";
+    let currentMonth = "";
+    type.lessons.forEach(lesson => {
+      if (lesson.month !== currentMonth) {
+        currentMonth = lesson.month;
+        const mTitle = document.createElement("div");
+        mTitle.className = "month-title";
+        mTitle.textContent = currentMonth;
+        lessonsContainer.appendChild(mTitle);
+      }
+      const lCard = document.createElement("div");
+      lCard.className = "lesson-card";
+      lCard.onclick = () => openPdf(lesson.topic, lesson.file);
+      lCard.innerHTML = `<div class="lesson-left"> <div class="day-badge">${lesson.day}</div> <div> <div class="lesson-date">${lesson.date}</div> <div class="lesson-topic">${lesson.topic}</div> </div> </div> <span style="color: var(--text-sub)">›</span>`;
+      lessonsContainer.appendChild(lCard);
+    });
+    homeView.classList.add("hidden");
+    lessonsView.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function goHome() {
+    lessonsView.classList.add("hidden");
+    homeView.classList.remove("hidden");
+  }
+
+  function openPdf(title, fileUrl) {
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-frame").src = encodeURI(fileUrl);
+    const dlBtn = document.getElementById("modal-download");
+    dlBtn.href = encodeURI(fileUrl);
+    dlBtn.setAttribute("download", title + ".pdf");
+    document.getElementById("modal-newtab").href = encodeURI(fileUrl);
+    document.getElementById("pdf-modal").classList.add("active");
+  }
+
+  function closePdf() {
+    document.getElementById("pdf-modal").classList.remove("active");
+    document.getElementById("modal-frame").src = "";
+  }
+
+  renderSubjects();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Предметы и материалы</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #161618;
+      --card-inner: #222225;
+      --card-hover: #2a2a2e;
+      --text-main: #ffffff;
+      --text-sub: #8e8e93;
+      --border: #2c2c2e;
+      --accent: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 24px 16px 40px;
+    }
+
     /* Заголовки */
     h1 {
       font-size: 26px;
